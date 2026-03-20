@@ -1,0 +1,51 @@
+name: MAF HOL - 코드 품질 검사
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python 3.11 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 의존성 설치
+        run: |
+          pip install --upgrade pip
+          pip install flake8 black isort
+          # MAF는 실제 Azure 연결이 필요하므로 CI에서는 lint만 체크
+          pip install python-dotenv rich
+
+      - name: 코드 스타일 검사 (flake8)
+        run: |
+          flake8 labs/ --max-line-length=100 --ignore=E501,W503 --exclude=__pycache__
+
+      - name: import 순서 검사 (isort)
+        run: |
+          isort --check-only labs/ --skip __pycache__
+
+      - name: 환경 변수 파일 검사 (.env가 커밋되지 않았는지 확인)
+        run: |
+          if [ -f .env ]; then
+            echo "❌ .env 파일이 커밋되었습니다! 즉시 제거하세요."
+            exit 1
+          fi
+          echo "✅ .env 파일 미커밋 확인"
+
+      - name: README 파일 존재 확인
+        run: |
+          for lab in labs/lab*/; do
+            if [ ! -f "${lab}README.md" ]; then
+              echo "❌ ${lab}README.md 파일이 없습니다"
+              exit 1
+            fi
+          done
+          echo "✅ 모든 Lab README 파일 확인"

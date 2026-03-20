@@ -1,0 +1,47 @@
+# 환경 변수 (절대 커밋 금지!)
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+
+# 가상환경
+.venv/
+venv/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Azure
+*.pfx
+*.pem
+
+# 로그
+*.log
+logs/
+
+# 테스트 결과
+.pytest_cache/
+htmlcov/
+.coverage
